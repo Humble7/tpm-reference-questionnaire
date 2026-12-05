@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical Product Manager reference questionnaire for Zhen Chen, Senior iOS Developer candidate.">
+  <meta name="color-scheme" content="light">
+  <title>Zhen Chen | TPM reference questionnaire</title>
+  <style>
+    :root {
+      --canvas: #faf6f3;
+      --paper: #fff;
+      --ink: #291e1a;
+      --muted: #64514a;
+      --line: #eadfd9;
+      --brand: #ee4d2d;
+      --accent: #9f2c16;
+      --tint: #fff0ea;
+      --panel: #fff9f6;
+      --hero-ink: #2f130e;
+      --page-width: 70rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button, select { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    ::selection { background: #ffd5c8; color: var(--hero-ink); }
+
+    .wrap {
+      width: min(var(--page-width), calc(100% - 4rem));
+      margin-inline: auto;
+    }
+
+    .masthead {
+      background: var(--brand);
+      color: var(--hero-ink);
+      overflow: hidden;
+    }
+
+    .masthead-inner {
+      position: relative;
+      isolation: isolate;
+      padding-block: 2rem 3rem;
+    }
+
+    .masthead-inner::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 24rem;
+      aspect-ratio: 1;
+      right: -2rem;
+      top: -9rem;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, transparent 0 1.04rem, #ffe9df5c 1.04rem 1.095rem);
+      mask-image: linear-gradient(120deg, transparent 8%, #000 63%);
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.65rem;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .kicker svg { flex: none; width: 1.125rem; height: 1.125rem; }
+    h1 {
+      margin: 0;
+      font: 400 clamp(3rem, 6vw, 4.85rem)/1.02 Georgia, "Times New Roman", serif;
+      letter-spacing: -.04em;
+    }
+
+    .role {
+      margin: .75rem 0 0;
+      font-size: clamp(1rem, 2.1vw, 1.125rem);
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      padding-block: 2.25rem 4rem;
+    }
+
+    .index {
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      max-height: calc(100dvh - 3rem);
+      overflow: auto;
+      scrollbar-width: thin;
+      padding: .5rem .375rem .5rem 0;
+    }
+
+    .index h2 {
+      margin: 0 0 .75rem .625rem;
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .index ol { margin: 0; padding: 0; list-style: none; }
+    .index a {
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      gap: .375rem;
+      align-items: baseline;
+      min-height: 2.25rem;
+      padding: .5rem .625rem;
+      border-radius: .4rem;
+      font-size: .875rem;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .index a:hover, .index a[aria-current="location"] { background: #ffebe3; color: var(--accent); }
+    .index a[aria-current="location"] { font-weight: 650; }
+    .index a:focus-visible { outline-offset: -2px; }
+    .index-number { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .jump { display: none; }
+
+    .questions { display: grid; gap: 1rem; min-width: 0; }
+    .card {
+      padding: 1.375rem;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--paper);
+      scroll-margin-top: 1rem;
+    }
+
+    .card:target { border-color: #d47965; }
+    .question {
+      display: grid;
+      grid-template-columns: 2.125rem minmax(0, 1fr);
+      align-items: start;
+      gap: .8rem;
+      margin: 0 0 1rem;
+      font-size: clamp(1.0625rem, 1.7vw, 1.23rem);
+      font-weight: 650;
+      line-height: 1.43;
+      letter-spacing: -.015em;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      min-height: 2.125rem;
+      border-radius: .45rem;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .prompt { padding-block: .16rem; }
+    .answer-panel {
+      padding: .625rem .875rem .875rem;
+      border: 1px solid #f0e3dd;
+      border-radius: .625rem;
+      background: var(--panel);
+    }
+
+    .answer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .4rem;
+    }
+
+    .label { color: var(--muted); font-size: .875rem; font-weight: 650; }
+    .answer-text { font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .answer-text p { margin: 0; }
+    .answer-text p + p { margin-top: .75rem; }
+
+    .copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-width: 5.5rem;
+      min-height: 2.75rem;
+      padding: .35rem .5rem;
+      border: 1px solid transparent;
+      border-radius: .425rem;
+      background: transparent;
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 650;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .copy:hover { border-color: #f0d6cb; background: var(--tint); }
+    .copy:active { background: #ffded1; }
+    .copy[data-copied] { background: #ffe6dc; }
+    .copy svg { width: 1rem; height: 1rem; flex: none; }
+    .copy-error { margin: .6rem 0 0; color: #892e2e; font-size: .875rem; line-height: 1.5; }
+    .copy-error:empty { display: none; }
+
+    .rating {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .4rem .75rem;
+      margin: 0 0 .85rem;
+      padding-inline: .15rem;
+    }
+
+    .rating dd { margin: 0; }
+    .option {
+      display: inline-block;
+      border: 1px solid #f1d7cc;
+      border-radius: .35rem;
+      padding: .26rem .55rem;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .choices { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem; margin-top: .55rem; }
+    .consent { padding-top: .875rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 50rem) {
+      .wrap { width: calc(100% - 3rem); }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1.25rem; }
+      .index { display: none; }
+      .jump {
+        position: relative;
+        display: block;
+      }
+      .jump summary {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 2.875rem;
+        padding: .6rem 2.6rem .6rem .9rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        background: var(--paper);
+        cursor: pointer;
+        list-style: none;
+      }
+      .jump summary::-webkit-details-marker { display: none; }
+      .jump summary svg {
+        position: absolute;
+        top: 50%;
+        right: .85rem;
+        width: 1rem;
+        height: 1rem;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .jump[open] summary svg { transform: translateY(-50%) rotate(180deg); }
+      .jump-menu {
+        position: absolute;
+        z-index: 2;
+        inset: calc(100% + .375rem) 0 auto;
+        max-height: 24rem;
+        max-height: min(24rem, 54dvh);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var(--line);
+        border-radius: .625rem;
+        background: var(--paper);
+        box-shadow: 0 .5rem 1.5rem #291e1a1a;
+      }
+      .jump-menu ol {
+        margin: 0;
+        padding: .25rem;
+        list-style: none;
+      }
+      .jump-menu li + li { border-top: 1px solid var(--line); }
+      .jump-menu a {
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        gap: .5rem;
+        align-items: start;
+        min-height: 2.75rem;
+        padding: .7rem .625rem;
+        border-radius: .35rem;
+        font-size: .9375rem;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+      }
+      .jump-menu a:hover, .jump-menu a[aria-current="location"] {
+        background: var(--tint);
+        color: var(--accent);
+      }
+      .jump-menu a:focus-visible { outline-offset: -2px; }
+    }
+
+    @media (max-width: 34rem) {
+      .wrap { width: calc(100% - 1.5rem); }
+      .masthead-inner { padding-block: 1.4rem 1.85rem; padding-inline: .3rem; }
+      .masthead-inner::after { width: 18rem; right: -8rem; top: -6rem; }
+      .kicker { margin-bottom: 1.05rem; font-size: .8125rem; }
+      .role { margin-top: .55rem; }
+      .layout { padding-block: .875rem 2rem; }
+      .questions { gap: .75rem; }
+      .card { padding: .875rem; border-radius: .7rem; }
+      .question { gap: .6rem; margin-bottom: .75rem; grid-template-columns: 1.875rem minmax(0, 1fr); }
+      .number { min-height: 1.875rem; font-size: .8125rem; }
+      .prompt { padding-block: .05rem; }
+      .answer-panel { padding-inline: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <p class="kicker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>
+        </svg>
+        TPM reference questionnaire
+      </p>
+      <h1>Zhen Chen</h1>
+      <p class="role">Senior iOS Developer · The Qantas Group</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <nav class="index" aria-labelledby="index-heading">
+      <h2 id="index-heading">Questions</h2>
+      <ol id="question-index"></ol>
+    </nav>
+
+    <details class="jump">
+      <summary>
+        Jump to a question
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <nav class="jump-menu" aria-label="Jump to a question">
+        <ol id="jump-questions"></ol>
+      </nav>
+    </details>
+
+    <section class="questions" aria-label="Reference questions">
+      <article class="card" id="q1" data-title="Working relationship">
+        <h2 class="question"><span class="number">1</span><span class="prompt">Can you please tell me for how long and in what capacity you have worked with the candidate?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I worked with Zhen Chen for just under 15 months, from September 2021 to December 2022. We were both on Shopee’s Networking team. I was the team’s Technical Product Manager, and Zhen was an iOS Engineer. We worked closely on iOS networking projects, including network monitoring and the migration to the shared iOS networking library.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q2" data-title="Duties and responsibilities">
+        <h2 class="question"><span class="number">2</span><span class="prompt">During the time the candidate reported to you, what were their duties and responsibilities?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>Zhen developed and maintained Shopee’s shared iOS networking library and coordinated its rollout across product teams. He built the iOS side of our network monitoring system and helped develop the dashboard that teams used to track the app’s network performance. He also evaluated QUIC and HTTP/3 for future upgrades and improved the reliability of HTTP-DNS on IPv6 networks.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q3" data-title="Overall performance">
+        <h2 class="question"><span class="number">3</span><span class="prompt">Please rate and comment on their overall performance.</span></h2>
+        <dl class="rating"><dt class="label">Rating</dt><dd class="option">Often exceeded expectations.</dd></dl>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Details</span></div>
+          <div class="answer-text"><p>Zhen was reliable, kept me informed of progress and raised delivery risks early. He worked well with other teams and was someone I could count on to follow through.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q4" data-title="Strengths">
+        <h2 class="question"><span class="number">4</span><span class="prompt">In your opinion, what did you identify to be the candidate’s main areas of strength?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>Zhen’s main strengths were taking ownership and working across teams. When several teams were moving to the shared networking library, he helped each team understand what they needed to do and worked around their release schedules. He was also good at explaining how technical decisions would affect delivery, which made it easy for us to agree on priorities.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q5" data-title="Key achievements">
+        <h2 class="question"><span class="number">5</span><span class="prompt">What would you class to be the candidate’s key achievement/s?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I’d highlight two achievements. Zhen delivered iOS network monitoring ahead of the 11.11 sale and helped build a dashboard that let teams see how the app’s network requests were performing in production. He also developed the shared iOS networking library and helped several product teams adopt it, giving them a consistent way to handle network requests.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q6" data-title="Personal attributes">
+        <h2 class="question"><span class="number">6</span><span class="prompt">How would you describe their personal attributes?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I found Zhen calm, approachable and easy to work with. He listened to others, asked thoughtful questions and was upfront about what was realistic. When plans changed, he stayed patient and helped the team work out what to do next.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q7" data-title="Further development">
+        <h2 class="question"><span class="number">7</span><span class="prompt">In what areas would you advise the candidate would benefit from further development and training?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I’d encourage Zhen to take a bigger role in planning projects from the outset. He was strong at coordinating delivery across teams, and he could build on that by helping teams decide which problems to tackle first and how to measure success.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q8" data-title="Key motivators">
+        <h2 class="question"><span class="number">8</span><span class="prompt">What did you identify to be the key motivators for the candidate?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>Zhen was most engaged when he could take ownership of a problem and see the impact of his work. He enjoyed making the app more reliable and building tools that made other teams’ jobs easier. I saw that during the networking library rollout, when he stayed involved as teams adopted it and helped them resolve issues along the way.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q9" data-title="Team and management">
+        <h2 class="question"><span class="number">9</span><span class="prompt">Can you rate and comment on how the candidate worked with and related to their team and management?</span></h2>
+        <dl class="rating"><dt class="label">Rating</dt><dd class="option">Often exceeded expectations.</dd></dl>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Details</span></div>
+          <div class="answer-text"><p>Zhen was approachable and took the time to help engineers work through issues during the networking library rollout. As his TPM, I found him easy to work with. When plans needed to change, he explained what that meant for delivery and brought practical options for us to discuss.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q10" data-title="Workplace behaviour">
+        <h2 class="question"><span class="number">10</span><span class="prompt">Did any concerns arise about the candidate’s behaviour, for example disrespectful or inappropriate workplace behaviour? If yes, please provide more details.</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>No. I had no concerns about Zhen’s conduct during our time working together at Shopee. He was professional and respectful in the interactions I observed.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q11" data-title="Management approach">
+        <h2 class="question"><span class="number">11</span><span class="prompt">In your opinion, what would be the best way to manage the candidate?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>What worked well for us was agreeing upfront on what we needed to deliver, why it mattered and when it was due. From there, I gave Zhen room to decide how to approach the work. Brief check-ins helped us adjust when priorities changed or we needed a decision from another team.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q12" data-title="Reliability and attendance">
+        <h2 class="question"><span class="number">12</span><span class="prompt">Can you rate and comment on their reliability and attendance?</span></h2>
+        <dl class="rating"><dt class="label">Rating</dt><dd class="option">Always exceeded expectations.</dd></dl>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Details</span></div>
+          <div class="answer-text"><p>I’d rate Zhen highly in both areas. He followed through on what he committed to and made himself available when the team needed his input. I had no concerns about his attendance during our time working together.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q13" data-title="Re-employment">
+        <h2 class="question"><span class="number">13</span><span class="prompt">Hypothetically speaking, would you re-employ this person?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>Yes, I’d be happy to have Zhen back on the team.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q14" data-title="Additional comments">
+        <h2 class="question"><span class="number">14</span><span class="prompt">Are there any additional comments you would like to make?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I enjoyed working with Zhen and would recommend him for the Senior iOS Developer role at Qantas. As a TPM, I appreciated how he connected engineering decisions to what customers would experience in the app. That made it easier for us to agree on what to prioritise.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q15" data-title="Contact availability">
+        <h2 class="question"><span class="number">15</span><span class="prompt">The prospective employer may wish to contact you for further information. What would be the best days and times for them to reach you?</span></h2>
+        <div class="answer-panel">
+          <div class="answer-header"><span class="label">Answer</span></div>
+          <div class="answer-text"><p>I’m generally available on weekdays between 1 and 2 pm Singapore time. Please email me first so we can arrange a call.</p></div>
+        </div>
+      </article>
+
+      <article class="card" id="q16" data-title="Consent to contact">
+        <h2 class="question"><span class="number">16</span><span class="prompt">The organisation requesting this feedback, The Qantas Group, may in the future want to contact you in relation to potential employment opportunities. Do you consent to being contacted?</span></h2>
+        <div class="answer-panel consent">
+          <span class="label">Options</span>
+          <div class="choices"><span class="option">Yes</span><span class="label">or</span><span class="option">NO</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="copy-status" class="sr-only" role="status"></div>
+
+  <template id="copy-template">
+    <button type="button" class="copy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="copy-symbol" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-4 0h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/>
+        <path class="check-symbol" d="m5 12 4 4L19 6" hidden style="display:none"/>
+      </svg>
+      <span>Copy</span>
+    </button>
+  </template>
+
+  <script>
+    const questionIndex = document.querySelector('#question-index');
+    const jump = document.querySelector('.jump');
+    const jumpToggle = jump.querySelector('summary');
+    const jumpQuestions = document.querySelector('#jump-questions');
+    const status = document.querySelector('#copy-status');
+    const copyTemplate = document.querySelector('#copy-template');
+    const navigationLinks = [];
+
+    function copyWithSelection(value, button) {
+      const buffer = document.createElement('textarea');
+      buffer.value = value;
+      buffer.readOnly = true;
+      buffer.tabIndex = -1;
+      Object.assign(buffer.style, {
+        position: 'fixed', inset: '0 auto auto 0', opacity: '0',
+        width: '1px', height: '1px', fontSize: '16px'
+      });
+      document.body.append(buffer);
+      try {
+        buffer.focus({ preventScroll: true });
+        buffer.select();
+        buffer.setSelectionRange(0, buffer.value.length);
+        if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+      } finally {
+        buffer.remove();
+        button.focus({ preventScroll: true });
+      }
+    }
+
+    async function copyText(value, button) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return;
+        } catch {
+          // Try the selection-based copy in browsers that restrict Clipboard API access.
+        }
+      }
+      copyWithSelection(value, button);
+    }
+
+    function addQuestionLink(list, card, number, title) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const indexNumber = document.createElement('span');
+      const questionTitle = document.createElement('span');
+      indexNumber.className = 'index-number';
+      indexNumber.textContent = number;
+      questionTitle.textContent = title;
+      link.href = '#' + card.id;
+      link.append(indexNumber, questionTitle);
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        jump.open = false;
+        goToQuestion(card);
+      });
+      item.append(link);
+      list.append(item);
+      navigationLinks.push(link);
+    }
+
+    for (const card of document.querySelectorAll('.card')) {
+      const number = card.querySelector('.number').textContent;
+      const heading = card.querySelector('.question');
+      heading.id = card.id + '-heading';
+      heading.tabIndex = -1;
+      card.setAttribute('aria-labelledby', heading.id);
+
+      addQuestionLink(questionIndex, card, number, card.dataset.title);
+      addQuestionLink(jumpQuestions, card, number, heading.querySelector('.prompt').textContent);
+
+      const answer = card.querySelector('.answer-text');
+      if (!answer) continue;
+
+      const panel = answer.closest('.answer-panel');
+      const button = copyTemplate.content.firstElementChild.cloneNode(true);
+      const label = panel.querySelector('.label').textContent.toLowerCase();
+      const buttonText = button.querySelector('span');
+      const copyIcon = button.querySelector('.copy-symbol');
+      const checkIcon = button.querySelector('.check-symbol');
+      const description = ' question ' + number + ' ' + label;
+      const error = document.createElement('p');
+      error.className = 'copy-error';
+      error.setAttribute('role', 'alert');
+      button.setAttribute('aria-label', 'Copy' + description);
+      panel.querySelector('.answer-header').append(button);
+      panel.append(error);
+
+      let reset;
+      function setCopied(copied) {
+        button.toggleAttribute('data-copied', copied);
+        buttonText.textContent = copied ? 'Copied' : 'Copy';
+        button.setAttribute('aria-label', (copied ? 'Copied' : 'Copy') + description);
+        copyIcon.style.display = copied ? 'none' : '';
+        checkIcon.style.display = copied ? '' : 'none';
+        checkIcon.removeAttribute('hidden');
+      }
+
+      button.addEventListener('click', async () => {
+        const paragraphs = Array.from(answer.querySelectorAll('p'), paragraph => paragraph.textContent.trim());
+        error.textContent = '';
+        status.textContent = '';
+        clearTimeout(reset);
+        try {
+          await copyText(paragraphs.join('\n\n'), button);
+          setCopied(true);
+          status.textContent = 'Question ' + number + ' ' + label + ' copied.';
+          reset = setTimeout(() => setCopied(false), 2000);
+        } catch {
+          setCopied(false);
+          error.textContent = 'Couldn’t copy automatically. Select the text to copy it.';
+        }
+      });
+    }
+
+    function goToQuestion(card) {
+      const hash = '#' + card.id;
+      if (location.hash !== hash) location.hash = hash;
+      card.scrollIntoView({ block: 'start' });
+      card.querySelector('.question').focus({ preventScroll: true });
+      updateNavigation();
+    }
+
+    function updateNavigation() {
+      for (const link of navigationLinks) {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    jump.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !jump.open) return;
+      jump.open = false;
+      jumpToggle.focus();
+    });
+    jump.addEventListener('focusout', event => {
+      if (event.relatedTarget && !jump.contains(event.relatedTarget)) jump.open = false;
+    });
+    document.addEventListener('click', event => {
+      if (jump.open && !jump.contains(event.target)) jump.open = false;
+    });
+    window.addEventListener('hashchange', updateNavigation);
+    updateNavigation();
+  </script>
+</body>
+</html>
